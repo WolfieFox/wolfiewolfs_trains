@@ -357,14 +357,18 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         {{end}}{{end}}
         weight:                       {{.weight}} {{if .tender_weight}}+ {{.tender_weight}} {{end}}ton;
 
+        {{- $implicit_badges := "" }}
+        {{- if .dvt }}
+            {{- $implicit_badges = concat $implicit_badges ",_ww_special/driving_trailer" }}
+        {{- end}}
         {{- if .badges}}
         badges: ["_ww_type/locomotive",
-            {{- range $index, $element := slice .badges -}}
+            {{- range $index, $element := slice (concat .badges $implicit_badges) -}}
             {{if $element}}{{if $index}}, {{end}}"{{ $element }}"{{end}}{{end}}];
         {{- end}}
     }
 
-        graphics {    
+    graphics {
         default:  switch_{{.id}}_graphics;   
         purchase:  spriteset_{{.id}}_purchase;
         additional_text: switch_{{.id}}_additional_text;
