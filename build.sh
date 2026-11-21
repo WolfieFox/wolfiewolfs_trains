@@ -33,23 +33,23 @@ echo "Compositing hill sprites"
 echo ""
 echo "Rendering regular sprites"
 
-ls intermediate/*.vox | xargs -n 32 -P 4 ../gorender/renderobject.exe -8 -r -s 4 -u -p
+ls intermediate/*.vox | xargs -n 32 -P 4 ../gorender/renderobject.exe -8 -r -s 4,2,1 -u -p
 
 echo ""
 echo "Rendering section sprites"
 
-ls intermediate/*.vox | xargs -n 32 -P 4  ../gorender/renderobject.exe -8 -m files/manifest_sections.json -p -r -x _sections -s 4 -u
+ls intermediate/*.vox | xargs -n 32 -P 4  ../gorender/renderobject.exe -8 -m files/manifest_sections.json -p -r -x _sections -s 4,2,1 -u
 
 
 echo ""
 echo "Rendering hill sprites"
 
-ls intermediate/hills/*.vox | xargs -n 32 -P 4  ../gorender/renderobject.exe -8 -m files/manifest_hill.json -p -r -s 4 -u
+ls intermediate/hills/*.vox | xargs -n 32 -P 4  ../gorender/renderobject.exe -8 -m files/manifest_hill.json -p -r -s 4,2,1 -u
 
 
 echo ""
 echo "Rendering purchase sprites"
-../purchaser/purchaser.exe -s 4 -i "na,tender,badge" unified.csv
+../purchaser/purchaser.exe -s 4,2,1 -i "na,tender,badge" unified.csv
 
 echo "Compiling set"
 ../roadie/roadie.exe set.json

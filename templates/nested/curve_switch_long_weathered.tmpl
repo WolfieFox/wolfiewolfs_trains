@@ -1,16 +1,91 @@
 {{define "curve_switch_long_weathered"}}
 
-{{$id := .}}
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_regular, procedure_curve_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SPRITE_NORMAL: return spriteset_{{.}};
 
-{{ $dat := dict "id" $id "variant" "regular" "innervariant" "" }}
-{{template "curve_switch_long_weathered_inner" $dat}}
+    TWF_SPRITE_TURN_1: return spriteset_{{.}}_turn_1;
+    TWF_SPRITE_TURN_2: return spriteset_{{.}}_turn_2;
 
-{{ $dat = dict "id" $id "variant" "light" "innervariant" "_light" }}
-{{template "curve_switch_long_weathered_inner" $dat}}
+    TWF_SPRITE_DOWN: return spriteset_{{.}}_down;
+    TWF_SPRITE_UP: return spriteset_{{.}}_up;
 
-{{ $dat = dict "id" $id "variant" "dark" "innervariant" "_dark" }}
-{{template "curve_switch_long_weathered_inner" $dat}}
+    TWF_SECTION_MID: return spriteset_{{.}}_sections_mid;
 
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_front_regular, procedure_curve_front_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_FRONT: return spriteset_{{.}}_sections_front;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_rear_regular, procedure_curve_rear_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_REAR: return spriteset_{{.}}_sections_rear;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_light, procedure_curve_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SPRITE_NORMAL: return spriteset_{{.}}_light;
+
+    TWF_SPRITE_TURN_1: return spriteset_{{.}}_light_turn_1;
+    TWF_SPRITE_TURN_2: return spriteset_{{.}}_light_turn_2;
+
+    TWF_SPRITE_DOWN: return spriteset_{{.}}_light_down;
+    TWF_SPRITE_UP: return spriteset_{{.}}_light_up;
+
+    TWF_SECTION_MID: return spriteset_{{.}}_light_sections_mid;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_front_light, procedure_curve_front_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_FRONT: return spriteset_{{.}}_light_sections_front;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_rear_light, procedure_curve_rear_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_REAR: return spriteset_{{.}}_light_sections_rear;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_dark, procedure_curve_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SPRITE_NORMAL: return spriteset_{{.}}_dark;
+
+    TWF_SPRITE_TURN_1: return spriteset_{{.}}_dark_turn_1;
+    TWF_SPRITE_TURN_2: return spriteset_{{.}}_dark_turn_2;
+
+    TWF_SPRITE_DOWN: return spriteset_{{.}}_dark_down;
+    TWF_SPRITE_UP: return spriteset_{{.}}_dark_up;
+
+    TWF_SECTION_MID: return spriteset_{{.}}_dark_sections_mid;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_front_dark, procedure_curve_front_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_FRONT: return spriteset_{{.}}_dark_sections_front;
+
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, switch_{{.}}_curve_rear_dark, procedure_curve_rear_long())  {
+    TWF_SPRITE_NONE: return spriteset_invisible;
+    TWF_SECTION_REAR: return spriteset_{{.}}_dark_sections_rear;
+
+    CB_FAILED;
+}
 
 random_switch (FEAT_TRAINS, FORWARD_SELF(1), switch_{{.}}_curve_fwd)
 {
