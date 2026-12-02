@@ -5,7 +5,9 @@
       "ng/barclay_e_class.vox",
       "ng/hunslet_alf.vox",
       "ng/gwr_rheidol_tank.vox",
-      "ng/princess.vox"
+      "ng/fire_queen.vox",
+      "ng/princess.vox",
+      "ng/smelter.vox"
     ],
     "operations": [
       {
@@ -13,19 +15,19 @@
         "type": "scale",
         "mask_original": true,
         "file": "valvegear/generic_ng_1.vox"
-      },      
+      },
       {
         "name": "_anim_2",
         "type": "scale",
         "mask_original": true,
         "file": "valvegear/generic_ng_2.vox"
-      },      
+      },
       {
         "name": "_anim_3",
         "type": "scale",
         "mask_original": true,
         "file": "valvegear/generic_ng_3.vox"
-      },      
+      },
       {
         "name": "_anim_4",
         "type": "scale",
