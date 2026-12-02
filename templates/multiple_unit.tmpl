@@ -487,7 +487,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         {{if .secondary_speed }}speed: switch_{{.id}}_speed;{{ end -}}
         {{if .secondary_power}}{{ if eq .type "dual_power" -}}power: switch_{{.id}}_power;{{end}}{{ if eq .type "dual_electric" -}}power: switch_{{.id}}_power;{{end}}{{end}}
         {{if .capacity}}purchase_cargo_capacity:  {{if .reuse_sprites}}spriteset_{{.reuse_sprites}}{{else}}spriteset_{{.id}}{{end}};{{end}}
-        {{if not .use_mu_engine_logic}}can_attach_wagon: switch_{{.id}}_attach_wagons;{{end}}
+        {{if not .use_mu_engine_logic}}can_attach_wagon: {{if not .multiple_working}}procedure_attach_one_type({{.id}});{{else}}switch_{{.id}}_attach_wagons;{{end}}{{end}}
         {{ if .inhibit_lead}}start_stop: procedure_inhibit_lead;{{end}}
         {{- if eq .cargo_handling "Passengers" -}}
             cargo_age_period: procedure_passenger_cargo_age({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}});

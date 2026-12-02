@@ -205,6 +205,11 @@ switch(FEAT_TRAINS, SELF, procedure_mu_articulation, cars, vehicle_id, extra_cal
     return CB_RESULT_NO_TEXT;
  }
 
+ switch(FEAT_TRAINS, SELF, procedure_attach_one_type, allowed_id, vehicle_type_id == allowed_id) {
+     1: return CB_RESULT_ATTACH_ALLOW;
+     return string(STR_MU_CANNOT_ATTACH);
+  }
+
 // Siderod animations basically.
 switch(FEAT_TRAINS, SELF, procedure_loco_anim, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards)) {
     return;

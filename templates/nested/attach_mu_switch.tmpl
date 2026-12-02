@@ -1,4 +1,5 @@
 {{define "attach_mu_switch" -}}
+{{- if .multiple_working}}
 {{- $hasself := ""}}
 {{- $id := .id}}
  switch(FEAT_TRAINS, SELF, switch_{{.id}}_attach_wagons, vehicle_type_id) {
@@ -10,5 +11,5 @@
     {{.id}}:  return CB_RESULT_ATTACH_ALLOW; // Auto-Self!{{end}}
     return string(STR_MU_CANNOT_ATTACH);
  }
-
+{{- end}}
 {{- end}}
