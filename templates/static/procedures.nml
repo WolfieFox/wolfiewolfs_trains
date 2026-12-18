@@ -160,8 +160,7 @@ switch(FEAT_TRAINS, SELF, procedure_wagon_articulation, vehicle_id, extra_callba
     return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
 }
 
-switch (FEAT_TRAINS, SELF, procedure_wagon_length, a, b, c, position_in_articulated_veh % 3)
-{
+switch (FEAT_TRAINS, SELF, procedure_wagon_length, a, b, c, position_in_articulated_veh % 3) {
     0: return a;
     1: return b;
     2: return c;
@@ -172,8 +171,7 @@ switch(FEAT_TRAINS, SELF, procedure_loco_articulation, vehicle_id, extra_callbac
     return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
 }
 
-switch (FEAT_TRAINS, SELF, procedure_loco_length, a, b, c, position_in_articulated_veh % 3)
-{
+switch (FEAT_TRAINS, SELF, procedure_loco_length, a, b, c, position_in_articulated_veh % 3) {
     0: return a;
     1: return b;
     2: return c;
@@ -246,4 +244,9 @@ switch(FEAT_TRAINS, SELF, procedure_headlight_coach_rear, ((vehicle_is_flipped ?
 // Wagon lights are different because there's no way (atm) for a wagon to show lights at both ends. So this is just "which end should have the tail lamp on?" predicate.
 switch(FEAT_TRAINS, SELF, procedure_wagon_lights, train_is_driving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)) {
     return;
+}
+
+ switch(FEAT_TRAINS, SELF, procedure_formation_min_power, var[0xF4] < 70) {
+    1:  return string(STR_NOT_POWERED);
+    return CB_RESULT_NO_TEXT;
 }
