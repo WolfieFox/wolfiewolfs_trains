@@ -177,7 +177,6 @@
     ],
     "fixed_strings": {
         "str_mu_cannot_attach": "Multiple units can only be coupled to another multiple unit of the same (or compatible) type.",
-        "str_cannot_lead": "This vehicle cannot lead the train."
         "str_cannot_lead": "This vehicle cannot lead the train.",
         "str_not_powered": "This vehicle requires a powered vehicle in the formation."
     },
