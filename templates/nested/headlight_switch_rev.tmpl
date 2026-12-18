@@ -13,12 +13,12 @@
     {{$tl := .has_taillights}}
 
     {{$hasrear := ""}}
-    {{if or (eq $hl "R") (eq $tl "R")}}{{$hasrear = "1"}}{{end}}
-    {{if or (eq $hl "B") (eq $tl "B")}}{{$hasrear = "1"}}{{end}}
+    {{if eq $tl "R" "B"}}{{$hasrear = "1"}}{{end}}
+    {{if eq $hl "R" "B"}}{{$hasrear = "1"}}{{end}}
 
     {{$hasfront := ""}}
-    {{if or (eq $hl "F") (eq $tl "F")}}{{$hasfront = "1"}}{{end}}
-    {{if or (eq $hl "B") (eq $tl "B")}}{{$hasfront = "1"}}{{end}}
+    {{if eq $tl "F" "B"}}{{$hasfront = "1"}}{{end}}
+    {{if eq $hl "F" "B"}}{{$hasfront = "1"}}{{end}}
 
     {{$light_count := "0"}}
     {{$f_ix := "1"}}
@@ -34,67 +34,68 @@
     {{end}}
 
     {{ if not .reuse_sprites}}
-        {{if or (eq $hl "F") (eq $hl "B")}}
+        {{if eq $hl "F" "B" }}
             {{ $name := concat $id "_hlt_on_front" }}
             {{if gt $plen 8}}{{template "curve_switch_long" $name }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $name }}{{else}}{{template "curve_switch_short" $name }}{{end}}
         {{end}}
-        {{if or (eq $tl "F") (eq $tl "B")}}
+        {{if eq $tl "F" "B" }}
             {{ $name := concat $id "_tlt_on_front" }}
             {{if gt $plen 8}}{{template "curve_switch_long" $name }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $name }}{{else}}{{template "curve_switch_short" $name }}{{end}}
         {{end}}
-        {{if or (eq $hl "R") (eq $hl "B")}}
+        {{if eq $hl "R" "B" }}
             {{ $name := concat $id "_hlt_on_rear" }}
             {{if gt $plen 8}}{{template "curve_switch_long" $name }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $name }}{{else}}{{template "curve_switch_short" $name }}{{end}}
         {{end}}
-        {{if or (eq $tl "R") (eq $tl "B")}}
+        {{if eq $tl "R" "B" }}
             {{ $name := concat $id "_tlt_on_rear" }}
             {{if gt $plen 8}}{{template "curve_switch_long" $name }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $name }}{{else}}{{template "curve_switch_short" $name }}{{end}}
         {{end}}
-        {{if $hasfront}}
+
+        {{- if $hasfront}}
             switch (FEAT_TRAINS, SELF, switch_{{$id}}_front_light_state, procedure_headlight_loco_front())
             {
-            {{if or (eq $tl "F") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve;{{end}}
-            {{if or (eq $hl "F") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve;{{end}}
+            {{if eq $tl "F" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve;{{end}}
+            {{if eq $hl "F" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve;{{end}}
             spriteset_invisible;
             }
 
             {{if gt $plen 8}}
                 switch (FEAT_TRAINS, SELF, switch_{{$id}}_front_light_state_front, procedure_headlight_loco_front())
                 {
-                {{if or (eq $tl "F") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve_front;{{end}}
-                {{if or (eq $hl "F") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve_front;{{end}}
+                {{if eq $tl "F" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve_front;{{end}}
+                {{if eq $hl "F" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve_front;{{end}}
                 spriteset_invisible;
                 }
 
                 switch (FEAT_TRAINS, SELF, switch_{{$id}}_front_light_state_rear, procedure_headlight_loco_front())
                 {
-                {{if or (eq $tl "F") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve_rear;{{end}}
-                {{if or (eq $hl "F") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve_rear;{{end}}
+                {{if eq $tl "F" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_front_curve_rear;{{end}}
+                {{if eq $hl "F" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_front_curve_rear;{{end}}
                 spriteset_invisible;
                 }
             {{end}}
         {{end}}
 
-        {{if $hasrear}}
+        {{- if $hasrear}}
             switch (FEAT_TRAINS, SELF, switch_{{$id}}_rear_light_state, procedure_headlight_loco_rear())
             {
-            {{if or (eq $tl "R") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve;{{end}}
-            {{if or (eq $hl "R") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve;{{end}}
+            {{if eq $tl "R" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve;{{end}}
+            {{if eq $hl "R" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve;{{end}}
             spriteset_invisible;
             }
 
             {{if gt $plen 8}}
                 switch (FEAT_TRAINS, SELF, switch_{{$id}}_rear_light_state_front, procedure_headlight_loco_rear())
                 {
-                {{if or (eq $tl "R") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve_front;{{end}}
-                {{if or (eq $hl "R") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve_front;{{end}}
+                {{if eq $tl "R" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve_front;{{end}}
+                {{if eq $hl "R" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve_front;{{end}}
                 spriteset_invisible;
                 }
 
                 switch (FEAT_TRAINS, SELF, switch_{{$id}}_rear_light_state_rear, procedure_headlight_loco_rear())
                 {
-                {{if or (eq $tl "R") (eq $tl "B")}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve_rear;{{end}}
-                {{if or (eq $hl "R") (eq $hl "B")}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve_rear;{{end}}
+                {{if eq $tl "R" "B"}}WFY_TAILLIGHT_ON: switch_{{$id}}_tlt_on_rear_curve_rear;{{end}}
+                {{if eq $hl "R" "B"}}WFY_HEADLIGHT_ON: switch_{{$id}}_hlt_on_rear_curve_rear;{{end}}
                 spriteset_invisible;
                 }
             {{end}}
