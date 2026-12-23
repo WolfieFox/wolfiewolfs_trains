@@ -901,11 +901,24 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         extra_flags:                  bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, {{if eq .type "cab"}}VEHICLE_FLAG_TRAIN_HAS_CAB,{{end}} VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
         {{- end}}
 
-        {{if .badges}}
-            badges: [
-            {{- range $index, $element := slice .badges -}}
-            {{if $element}}{{if $index}}, {{end}}"{{ $element }}"{{end}}{{end}}];
-        {{end}}
+{{- $implicit_badges := "" }}
+{{- if eq .pax_special "buffet" }}
+    {{- $implicit_badges = concat $implicit_badges ",_ww_special/buffet" }}
+{{- end}}
+{{- if eq .cargo_handling "Motorail" }}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/freight_wagon" }}
+{{- else if eq .default_cargo "PASS"}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/passenger_vehicle" }}
+{{- else if eq .default_cargo "MAIL"}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/mail_vehicle" }}
+{{- else}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/freight_wagon" }}
+{{- end}}
+{{- if .badges}}
+    badges:                       [
+    {{- range $index, $element := slice (concat .badges $implicit_badges) -}}
+        {{if $element}}{{if $index}}, {{end}}"{{ $element }}"{{end}}{{end}}];
+{{end}}
     }
 
     graphics {
