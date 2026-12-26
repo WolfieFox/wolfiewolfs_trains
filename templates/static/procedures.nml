@@ -233,14 +233,6 @@ switch(FEAT_TRAINS, SELF, procedure_headlight_loco_rear, ((vehicle_is_flipped ? 
     return;
 }
 
-switch(FEAT_TRAINS, SELF, procedure_headlight_coach_front, ((vehicle_is_flipped ? position_in_consist_from_end : position_in_consist) < 3) ? (train_is_driving_backwards ? WFY_TAILLIGHT_ON : WFY_HEADLIGHT_ON) : WFY_LIGHTS_OFF) {
-    return;
-}
-
-switch(FEAT_TRAINS, SELF, procedure_headlight_coach_rear, ((vehicle_is_flipped ? position_in_consist : position_in_consist_from_end) < 3) ? (train_is_driving_backwards ? WFY_HEADLIGHT_ON : WFY_TAILLIGHT_ON) : WFY_LIGHTS_OFF) {
-    return;
-}
-
 // Wagon lights are different because there's no way (atm) for a wagon to show lights at both ends. So this is just "which end should have the tail lamp on?" predicate.
 switch(FEAT_TRAINS, SELF, procedure_wagon_lights, train_is_driving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)) {
     return;
