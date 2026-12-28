@@ -107,7 +107,7 @@
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < ({{$basespritecount}} + {{$light_count}}) ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    {{if ne $basespritecount "0"}}0..{{$basespritecount}}{{else}}0{{end}}: switch_{{$basegraphics}};
+    0..{{$basespritecount}}: switch_{{$basegraphics}};
     {{if $hasfront}}{{$f_ix}} + {{$basespritecount}}: switch_{{$id}}_front_light_state;{{end}}
     {{if $hasrear}}{{$r_ix}} + {{$basespritecount}}: switch_{{$id}}_rear_light_state;{{end}}
 
@@ -120,7 +120,7 @@
         STORE_TEMP((getbits(extra_callback_info1, 8, 8) < ({{$basespritecount}} + {{$light_count}}) ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
         getbits(extra_callback_info1, 8, 8)
         ]) {
-        {{if ne $basespritecount "0"}}0..{{$basespritecount}}{{else}}0{{end}}: switch_{{$basegraphics}}_front;
+        0..{{$basespritecount}}: switch_{{$basegraphics}}_front;
         {{if $hasfront}}{{$f_ix}} + {{$basespritecount}}: switch_{{$id}}_front_light_state_front;{{end}}
         {{if $hasrear}}{{$r_ix}} + {{$basespritecount}}: switch_{{$id}}_rear_light_state_front;{{end}}
 
@@ -132,7 +132,7 @@
         STORE_TEMP((getbits(extra_callback_info1, 8, 8) < ({{$basespritecount}} + {{$light_count}}) ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
         getbits(extra_callback_info1, 8, 8)
         ]) {
-        {{if ne $basespritecount "0"}}0..{{$basespritecount}}{{else}}0{{end}}: switch_{{$basegraphics}}_rear;
+        0..{{$basespritecount}}: switch_{{$basegraphics}}_rear;
         {{if $hasfront}}{{$f_ix}} + {{$basespritecount}}: switch_{{$id}}_front_light_state_rear;{{end}}
         {{if $hasrear}}{{$r_ix}} + {{$basespritecount}}: switch_{{$id}}_rear_light_state_rear;{{end}}
 
