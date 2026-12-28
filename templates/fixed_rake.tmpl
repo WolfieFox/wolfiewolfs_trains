@@ -929,7 +929,6 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         length: {{ if .manual_lengths }}switch_{{.id}}_length;{{else}}procedure_loco_length({{.articulated_lengths}});{{end}}
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
-        {{if .capacity}}purchase_cargo_capacity:  {{if .reuse_sprites}}spriteset_{{.reuse_sprites}}{{else}}spriteset_{{.id}}{{end}};{{end}}
 
         {{ if eq .cargo_handling "Passengers" -}}
             {{ if eq .pax_special "nightstar" }}

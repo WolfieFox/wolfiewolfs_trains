@@ -607,7 +607,6 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         speed: switch_{{.id}}_speed; 
         {{ end -}}
         {{if .secondary_power}}{{ if eq .type "dual_power" -}}power: switch_{{.id}}_power;{{end}}{{ if eq .type "dual_electric" -}}power: switch_{{.id}}_power;{{end}}{{end}}
-        {{if .capacity}}purchase_cargo_capacity:  {{if .reuse_sprites}}spriteset_{{.reuse_sprites}}{{else}}spriteset_{{.id}}{{end}};{{end}}
         cargo_capacity: return {{.capacity}} / 3;
         {{if .inhibit_lead}}start_stop: procedure_inhibit_lead;{{end}}
     }

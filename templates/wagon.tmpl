@@ -1357,7 +1357,6 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         articulated_part: procedure_wagon_articulation({{.id}});
         length: procedure_wagon_length({{.articulated_lengths}});
         purchase:  spriteset_{{.id}}_purchase;
-        purchase_cargo_capacity: spriteset_{{$sprite}};
     {{- if .speed_mph}}
         purchase_speed: return ({{.speed_mph}} * 8) / 5;{{end -}}
     {{- if eq .cargo_handling "Brakevan"}}

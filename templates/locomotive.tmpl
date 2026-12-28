@@ -403,7 +403,6 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         purchase_running_cost_factor: return {{.running_cost}};
         visual_effect_and_powered: switch_{{.id}}_visual_effect;
         {{if .secondary_power}}{{ if eq .type "dual_power" "dual_electric" -}}power: switch_{{.id}}_power;{{end}}{{end}}
-        {{if ne .capacity "0"}}purchase_cargo_capacity:  {{if .reuse_sprites}}spriteset_{{.reuse_sprites}}{{else}}spriteset_{{.id}}{{end}};{{end}}
         {{if .inhibit_lead}}start_stop: procedure_inhibit_lead;{{end}}
     }
 }
