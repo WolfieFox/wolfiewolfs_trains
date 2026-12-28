@@ -466,7 +466,7 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
                     }
                 {{end}}
             {{else}}
-                {{$condition := "train_is_driving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)"}}
+                {{$condition := "vehicle_is_moving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)"}}
 
                 switch (FEAT_TRAINS, SELF, switch_{{$element}}_light_state, {{$condition}})
                 {
