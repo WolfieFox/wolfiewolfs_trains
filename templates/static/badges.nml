@@ -67,6 +67,7 @@ badgetable {
     "_ww_type/mail_vehicle",
     "_ww_type/freight_wagon",
     "_ww_livery",
+    "_ww_livery/brbc",
     "_ww_livery/brgreen",
     "_ww_livery/brgreen_yp",
     "_ww_livery/brgreen_fye",
