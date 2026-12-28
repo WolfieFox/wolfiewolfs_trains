@@ -151,7 +151,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         purchase:  spriteset_{{.id}}_purchase;
         additional_text: switch_{{.id}}_additional_text;
         articulated_part: procedure_loco_articulation({{.id}});
-        length: procedure_loco_length({{.articulated_lengths}});
+        length: procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
         colour_mapping: switch_horse_colour_mapping;

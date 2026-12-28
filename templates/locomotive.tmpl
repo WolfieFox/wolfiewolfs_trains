@@ -397,7 +397,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         length: procedure_loco_tender_length({{.articulated_lengths}});
 {{else}}
         articulated_part: procedure_loco_articulation({{.id}});
-        length: procedure_loco_length({{.articulated_lengths}});
+        length: procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});
 {{- end -}}
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};

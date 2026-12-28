@@ -482,7 +482,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         purchase:  spriteset_{{.id}}_purchase;
         additional_text: switch_{{.id}}_additional_text;
         articulated_part: procedure_mu_articulation({{.cars}}, {{.id}});
-        length: {{ if .manual_lengths }}switch_{{.id}}_length;{{else}}procedure_loco_length({{.articulated_lengths}});{{end -}}
+        length: {{ if .manual_lengths }}switch_{{.id}}_length;{{else}}procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});{{end -}}
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
         visual_effect_and_powered: switch_{{.id}}_visual_effect;
