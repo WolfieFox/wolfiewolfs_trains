@@ -102,6 +102,11 @@ switch (FEAT_TRAINS, PARENT, procedure_preserved_cargo_age, cargo_age_period, ag
     return cargo_age_period * cargo_age_multiplier * 4;
 }
 
+switch (FEAT_TRAINS, PARENT, procedure_motorail_cargo_age, cargo_age_period, pax_age_period, cargo_type_in_veh) {
+    PASS: procedure_passenger_cargo_age(cargo_age_period);
+    return (cargo_age_period * cargo_age_multiplier) / 2;
+}
+
 // Lower running cost ramp up for early vehicles
  switch(FEAT_TRAINS, PARENT, procedure_running_cost_cheap, running_cost, current_speed) {
      0: return min(
@@ -234,4 +239,9 @@ switch(FEAT_TRAINS, SELF, procedure_wagon_lights, vehicle_is_moving_backwards ? 
  switch(FEAT_TRAINS, SELF, procedure_formation_min_power, var[0xF4] < 70) {
     1:  return string(STR_NOT_POWERED);
     return CB_RESULT_NO_TEXT;
+}
+
+switch(FEAT_TRAINS, SELF, procedure_guv_capacity, in_capacity, cargo_type_in_veh) {
+    PASS: return 4;
+    return in_capacity / 3;
 }

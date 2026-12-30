@@ -325,7 +325,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         {{ if .dvt }}{{if eq .default_cargo "PASS" }}
         refittable_cargo_classes: bitmask(CC_PASSENGERS, CC_MAIL);
         cargo_allow_refit: [ YETI, YETY ];{{else}}
-        refittable_cargo_classes: bitmask(CC_MAIL);{{end}}
+        refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED, CC_EXPRESS);{{end}}
         {{ else if eq .default_cargo "PASS" }}
         refittable_cargo_classes: bitmask(CC_PASSENGERS);
         cargo_allow_refit: [ YETI, YETY ]; 

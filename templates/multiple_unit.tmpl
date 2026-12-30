@@ -416,7 +416,8 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         refittable_cargo_classes: bitmask(CC_PASSENGERS);
         cargo_allow_refit: [ YETI, YETY ];
         {{ else if eq .default_cargo "MAIL" }}
-        refittable_cargo_classes: bitmask(CC_MAIL);
+        refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED, CC_EXPRESS, CC_REFRIGERATED);
+        cargo_allow_refit: [MILK];
         {{end}}
 
         {{ if eq .type "steam" -}}

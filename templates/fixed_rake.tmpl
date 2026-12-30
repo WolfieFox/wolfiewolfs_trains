@@ -629,11 +629,6 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
     {{- end}}
     return spriteset_invisible;
     }
-
-    switch (FEAT_TRAINS, PARENT, switch_{{.id}}_motorail_cargo_age, count_has_badge("_ww_special/buffet") && cargo_type_in_veh == PASS) {
-        1: procedure_passenger_cargo_age({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}});
-        return ({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}} * cargo_age_multiplier) / 2;
-    }
 {{ else if eq .cargo_handling "Bulk" "SelfDischarge" }}
     {{- $has_cargo_switch = "1" -}}
     {{- range $veh_index, $veh_id := $layout -}}
@@ -938,7 +933,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
             {{end}}
         {{else if eq .cargo_handling "Motorail" -}}
             cargo_capacity: return {{.capacity}} / 3;
-            cargo_age_period: switch_{{.id}}_motorail_cargo_age;
+            cargo_age_period: procedure_motorail_cargo_age(185, 250);
         {{ else if eq .cargo_handling "Bulk" "SelfDischarge"  }}
             {{ range $index, $element := slice $bulk_cargos }}
                 {{ toupper $element }}: switch_{{$id}}_graphics_{{$element}};{{end}}
