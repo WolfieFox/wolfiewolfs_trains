@@ -1,10 +1,5 @@
 #!/bin/bash
 
-if test -f "/c/Program\ Files/LibreOffice/program/scalc.exe"; then
-  echo "Exporting Tracking Table..."
-  . "/c/Program\ Files/LibreOffice/program/scalc.exe" --convert-to csv Tracking\ Table.xlsm
-fi
-
 # Create directories
 mkdir -p intermediate
 mkdir -p intermediate/hills
@@ -61,4 +56,5 @@ echo "Building TAR"
 mkdir -p wuut
 mv *.grf wuut
 cp grf_readme/regular/* wuut
+rm wuut/license.txt # Can't include this for a bananas build, which relies on selecting from the list?
 tar -c wuut > wuut.tar

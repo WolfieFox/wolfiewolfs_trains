@@ -1,7 +1,14 @@
 v1.0.0
 ------
 Further optimizations to reduce code size
-Add Class 303, Class 320, LNER Teak Coaches and a Narrow-Gauge treat.
+Reinstate 1x and 2x Sprites (looks better!)
+Port Timberwolf's work over the last 6 months (331, 701, 805, 807, 768, 769, Duke, Bulldog, Newtons, 93, 99, 717...)
+Add Class 303, Class 317, Class 320, LNER Teak Coaches, LNER Quad-Art set,
+Add Mk4 coaches in VT
+Add some alternate-gronks.
+Add some Mark 1 variants
+Add DVT and 67 in TfW
+Some 21st century Narrow-Gauge treats?
 
 v0.3.0
 ------
