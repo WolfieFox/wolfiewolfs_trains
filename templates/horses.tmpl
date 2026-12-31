@@ -2,7 +2,13 @@
 {{$template := concat "template_auto_" .ttd_len -}}
 {{$plen := parseint .ttd_len -}}
 
-spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
+spriteset(spriteset_{{.id}}_purchase, "1x/{{.id}}_purchase.png")
+{ template_purchase_1x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "2x/{{.id}}_purchase.png")
+{ template_purchase_2x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
 { template_purchase_4x() }
 
 {{ $ani := concat .id "_1" }}{{ altsprites8 $ani $template $zoom }}
@@ -75,7 +81,7 @@ spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.i
 {{template "curve_switch_short" $anim }}
 {{end}}
 
-switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + ((vehicle_is_flipped ^ train_is_driving_backwards) * !param_moonwalking_honsen))
+switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + ((vehicle_is_flipped ^ vehicle_is_moving_backwards) * !param_moonwalking_honsen))
 {
 0: switch_{{$sprite}}_1_curve;
 1: switch_{{$sprite}}_1_r_curve;
@@ -87,7 +93,7 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) 
 7: switch_{{$sprite}}_4_r_curve;
 }
 
-switch (FEAT_TRAINS, PARENT, switch_{{.id}}_speed, current_speed > 8 && hasbit(bitmask_consist_info, HAS_DANDY_WAGON) ? 1 : 0) 
+switch (FEAT_TRAINS, PARENT, switch_{{.id}}_speed, current_speed > 8 && count_has_badge("_ww_special/dandy") > (count_veh_id(pony) / 2))
 {
     1: return spriteset_invisible;
     switch_{{.id}}_animation;
@@ -99,10 +105,12 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_graphics, position_in_articulated_veh 
     return spriteset_invisible;
 }
 
+{{template "additional_text" . }}
+
 item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
     property {
         name:                         {{.name_string}};
-        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}} ALL_CLIMATES {{ if .enable_param }} : NO_CLIMATE {{end}};        
+        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}}ALL_CLIMATES{{ if .enable_param }} : NO_CLIMATE{{end}};
         introduction_date:            date({{.year}}, {{.intro_month}}, 5);
         model_life:                   {{if .service}}{{.lifespan}};{{else}}VEHICLE_NEVER_EXPIRES;{{end}}
         retire_early:                 -4;
@@ -114,7 +122,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         running_cost_base:            RUNNING_COST_DIESEL;
         tractive_effort_coefficient:  {{.te_coeff}};
         power:                        {{.power}} hp;
-        speed:                        {{.speed}} mph;
+        speed:                        {{.speed_mph}} mph;
         reliability_decay:            20;
 
         cost_factor:                  {{.cost}};
@@ -141,17 +149,17 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
     graphics {
         default:  switch_{{.id}}_graphics;
         purchase:  spriteset_{{.id}}_purchase;
-        additional_text: return {{.additional_text_string}};
+        additional_text: switch_{{.id}}_additional_text;
         articulated_part: procedure_loco_articulation({{.id}});
-        length: procedure_loco_length({{.articulated_lengths}});
+        length: procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
         colour_mapping: switch_horse_colour_mapping;
         purchase_colour_mapping: return recolour_horses;
         sound_effect: switch_horse_sound_fx;
         {{- if eq .railtype "NARROW_GAUGE"}}
-        speed: procedure_speed_brakevan_ng({{.speed}});
-        purchase_speed: return {{.kmhish_speed}};
+        speed: procedure_speed_brakevan_ng({{.speed_mph}});
+        purchase_speed: return ({{.speed_mph}} * 8) / 5;
         {{end -}}
     }
 }

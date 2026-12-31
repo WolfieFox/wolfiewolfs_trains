@@ -40,25 +40,28 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_power, tile_powers_railtype("ELRL")) {
 
 {{- if .secondary_speed }}
 switch (FEAT_TRAINS, SELF, switch_{{.id}}_speed, tile_powers_railtype("THIRD_RAIL")) {
-    1: return {{ .kmhish_speed }};
+    1: return ({{.speed_mph}} * 8) / 5;
     return {{ .secondary_speed }};
 }
 {{- end }}
 
 // Visual effect
-switch (FEAT_TRAINS, SELF, switch_{{.id}}_visual_effect, position_in_articulated_veh ) 
+switch (FEAT_TRAINS, SELF, switch_{{.id}}_visual_effect, position_in_articulated_veh)
 { 
     {{ if eq .type "steam" -}}
     {{if .effect_unit}}{{.effect_unit}}{{else}}0{{end}}: return visual_effect(VISUAL_EFFECT_STEAM, -1);
     {{ else if eq .type "electric" -}}
-    {{if .effect_unit}}
-        {{range $index, $element := slice .effect_unit -}}
-        {{$element }}: return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
+        {{if eq .railtype "NARROW_GAUGE" }}
+            // Do nothing for NG Electrics - They're all battery.
+            -1: return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
+        {{else if .effect_unit}}
+            {{range $index, $element := slice .effect_unit -}}
+            {{$element }}: return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
+            {{end}}
+        {{else}}
+            1 : return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
         {{end}}
-    {{else}}
-        1 : return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
-    {{end}}
-    {{ else if eq .type "none" -}}
+    {{ else if eq .type "none" "cab" -}}
     {{if .effect_unit}}{{.effect_unit}}{{else}}1{{end}}: return visual_effect(VISUAL_EFFECT_DISABLE, 0);
     {{ else if eq .type "tube" -}}
     {{if .effect_unit}}{{.effect_unit}}{{else}}1{{end}}: return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
@@ -67,11 +70,18 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_visual_effect, position_in_articulated
     {{ else if eq .railtype "BATTERY" -}}
     {{if .effect_unit}}{{.effect_unit}}{{else}}1{{end}}: return visual_effect(VISUAL_EFFECT_ELECTRIC, 0);
     {{ else if eq .type "dual_power" -}}
-    {{if .effect_unit}}{{.effect_unit}}{{else}}1{{end}}: switch_{{.id}}_visual_effect_railtype;
+        {{if .effect_unit}}
+            {{$id := .id}}
+            {{range $index, $element := slice .effect_unit -}}
+        {{$element}}: switch_{{$id}}_visual_effect_railtype;
+            {{end}}
+        {{else -}}
+            1: switch_{{.id}}_visual_effect_railtype;
+        {{end}}
     {{else -}}
-    {{if .effect_unit}}
-        {{range $index, $element := slice .effect_unit -}}
-        {{$element }}: return visual_effect(VISUAL_EFFECT_DIESEL, 0);
+        {{if .effect_unit}}
+            {{range $index, $element := slice .effect_unit -}}
+                {{$element }}: return visual_effect(VISUAL_EFFECT_DIESEL, 0);
         {{end}}
     {{else}}
     1 : return visual_effect(VISUAL_EFFECT_DIESEL, 0);

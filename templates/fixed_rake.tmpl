@@ -8,7 +8,7 @@
 {{- $manual_ttd_len := .manual_ttd_len -}}
 {{- $man_ttd_len := slice .manual_ttd_len -}}
 {{- $len := .ttd_len -}}{{- $plen := parseint .ttd_len -}}{{- $bpp := .globals.bpp -}}
-{{$speed := parseint .speed -}}
+{{$speed := parseint .speed_mph -}}
 {{ $has_cargo_switch := "" -}}
 
 {{- $bulk_cargos := "aore,bdmt,bean,cass,cblk,cere,clay,coal,coke,core,ctcd,fecr,fert,ficr,grai,grvl,iore,lime,kaol,maiz,mno2,nitr,olsd,peat,phos,pota,pore,salt,sand,sash,slag,sulp,toff,uran,whea" }}
@@ -39,7 +39,13 @@
     {{ end }}
 {{end -}}
 
-spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
+spriteset(spriteset_{{.id}}_purchase, "1x/{{.id}}_purchase.png")
+{ template_purchase_1x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "2x/{{.id}}_purchase.png")
+{ template_purchase_2x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
 { template_purchase_4x() }
 
 {{- $lastindex := 0}}
@@ -249,12 +255,6 @@ spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.i
 
 {{- $type := .type }}{{- $id := .id}}{{- $cars := .cars -}}
 
-// Articulation
-switch(FEAT_TRAINS, SELF, switch_{{.id}}_articulation, extra_callback_info1) {
-    0 .. ({{.cars}} * 3) - 1: {{.id}};
-    return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
-}
-
 {{ if .manual_lengths }}
 {{- $lengths := slice .manual_lengths }}
 // This MU has different lengths per unit
@@ -283,7 +283,7 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_length, position_in_articulated_veh % 
 {{$anim = concat $element "_anim_4" }}
 {{if gt $plen 8}}{{template "curve_switch_long" $anim }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $anim }}{{else}}{{template "curve_switch_short" $anim }}{{end}}
 
-switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation, procedure_loco_anim())
 {
     0: switch_{{$element}}_anim_1_curve;
     1: switch_{{$element}}_anim_4_curve;
@@ -296,7 +296,7 @@ switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation, ((motion_counter % 4) 
 }
 
 {{ if gt $plen 8}}
-switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation_front, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation_front, procedure_loco_anim())
 {
     0: switch_{{$element}}_anim_1_curve_front;
     1: switch_{{$element}}_anim_4_curve_front;
@@ -307,7 +307,7 @@ switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation_front, ((motion_counter
     6: switch_{{$element}}_anim_4_curve_front;
     7: switch_{{$element}}_anim_1_curve_front;
 }
-switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation_rear, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+switch (FEAT_TRAINS, SELF, switch_{{$element}}_animation_rear, procedure_loco_anim())
 {
     0: switch_{{$element}}_anim_1_curve_rear;
     1: switch_{{$element}}_anim_4_curve_rear;
@@ -382,52 +382,48 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
             {{if gt $plen 8}}{{template "curve_switch_long" $name }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $name }}{{else}}{{template "curve_switch_short" $name }}{{end}}
 
             {{if $full_headlights}}
-                {{$condition := "((vehicle_is_flipped ? position_in_consist_from_end : position_in_consist) < 3) ? (train_is_driving_backwards ? 2 : 1) : 0"}}
-
-                switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state, {{$condition}})
+                switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state, procedure_headlight_mu_front())
                 {
-                1: switch_{{$element}}_hlt_on_front_curve;
-                2: switch_{{$element}}_tlt_on_front_curve;
+                WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_front_curve;
+                WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_front_curve;
                 spriteset_invisible;
                 }
 
                 {{if gt $plen 8}}
-                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state_front, {{$condition}})
+                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state_front, procedure_headlight_mu_front())
                     {
-                    1: switch_{{$element}}_hlt_on_front_curve_front;
-                    2: switch_{{$element}}_tlt_on_front_curve_front;
+                    WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_front_curve_front;
+                    WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_front_curve_front;
                     spriteset_invisible;
                     }
 
-                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state_rear, {{$condition}})
+                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_front_light_state_rear, procedure_headlight_mu_front())
                     {
-                    1: switch_{{$element}}_hlt_on_front_curve_rear;
-                    2: switch_{{$element}}_tlt_on_front_curve_rear;
+                    WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_front_curve_rear;
+                    WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_front_curve_rear;
                     spriteset_invisible;
                     }
                 {{end}}
 
-                {{$condition = "((vehicle_is_flipped ? position_in_consist : position_in_consist_from_end) < 3) ? (train_is_driving_backwards ? 1 : 2) : 0"}}
-
-                switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state, {{$condition}})
+                switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state, procedure_headlight_mu_rear())
                 {
-                1: switch_{{$element}}_hlt_on_rear_curve;
-                2: switch_{{$element}}_tlt_on_rear_curve;
+                WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_rear_curve;
+                WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_rear_curve;
                 spriteset_invisible;
                 }
 
                 {{if gt $plen 8}}
-                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state_front, {{$condition}})
+                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state_front, procedure_headlight_mu_rear())
                     {
-                    1: switch_{{$element}}_hlt_on_rear_curve_front;
-                    2: switch_{{$element}}_tlt_on_rear_curve_front;
+                    WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_rear_curve_front;
+                    WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_rear_curve_front;
                     spriteset_invisible;
                     }
 
-                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state_rear, {{$condition}})
+                    switch (FEAT_TRAINS, SELF, switch_{{$element}}_rear_light_state_rear, procedure_headlight_mu_rear())
                     {
-                    1: switch_{{$element}}_hlt_on_rear_curve_rear;
-                    2: switch_{{$element}}_tlt_on_rear_curve_rear;
+                    WFY_HEADLIGHT_ON: switch_{{$element}}_hlt_on_rear_curve_rear;
+                    WFY_TAILLIGHT_ON: switch_{{$element}}_tlt_on_rear_curve_rear;
                     spriteset_invisible;
                     }
                 {{end}}
@@ -470,7 +466,7 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
                     }
                 {{end}}
             {{else}}
-                {{$condition := "train_is_driving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)"}}
+                {{$condition := "vehicle_is_moving_backwards ? (position_in_consist < 3) * 2 : (position_in_consist_from_end < 3)"}}
 
                 switch (FEAT_TRAINS, SELF, switch_{{$element}}_light_state, {{$condition}})
                 {
@@ -632,11 +628,6 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
     {{ end -}}
     {{- end}}
     return spriteset_invisible;
-    }
-
-    switch (FEAT_TRAINS, PARENT, switch_{{.id}}_motorail_cargo_age, hasbit(bitmask_consist_info, HAS_BUFFET_CAR) && cargo_type_in_veh == PASS) {
-        1: procedure_passenger_cargo_age({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}});
-        return ({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}} * cargo_age_multiplier) / 2;
     }
 {{ else if eq .cargo_handling "Bulk" "SelfDischarge" }}
     {{- $has_cargo_switch = "1" -}}
@@ -835,17 +826,19 @@ switch(FEAT_TRAINS, SELF, switch_{{$element}}_animation_overlay_rear, [
 {{ if eq .cargo_handling "Passengers" -}}
     {{ if eq .pax_special "nightstar" }}
         //var f4 is the power available on the train - formation_current_power after nmlc PR #419 is accepted
-        switch (FEAT_TRAINS, PARENT, switch_{{.id}}_nightstar_cargo_age, hasbit(bitmask_consist_info, HAS_GENERATOR_CAR) | (var[0xF4] > 5000) ? 1 : 0) {
+        switch (FEAT_TRAINS, PARENT, switch_{{.id}}_nightstar_cargo_age, count_has_badge("_ww_special/generator") > 0 | (var[0xF4] > 5000) ? 1 : 0) {
             1: return ({{if .cargo_age_period -}}{{.cargo_age_period}}{{else}}185{{- end}} * cargo_age_multiplier * 5) / 8;
             return 185 * cargo_age_multiplier;
         }
     {{ end }}
 {{- end }}
 
+{{template "additional_text" . }}
+
 item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
     property {
         name:                         {{.name_string}};
-        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}} ALL_CLIMATES {{ if .enable_param }} : NO_CLIMATE {{end}};
+        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}}ALL_CLIMATES{{ if .enable_param }} : NO_CLIMATE{{end}};
         introduction_date:            date({{.year}}, {{.intro_month}}, 5);
         model_life:                   {{if .service}}{{.lifespan}};{{else}}VEHICLE_NEVER_EXPIRES;{{end}}
         retire_early:                 -4;
@@ -874,7 +867,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         running_cost_base:            RUNNING_COST_DIESEL;
 
         power:                        0 hp;
-        speed:                        {{.speed}} mph;
+        speed:                        {{.speed_mph}} mph;
         reliability_decay:            20;
         {{if .loading_speed}}loading_speed:                {{.loading_speed}};{{end}}
         cost_factor:                  {{.cost}};
@@ -889,7 +882,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         {{if lt $speed 50 -}}
         air_drag_coefficient:         0.1;
         {{- else -}}
-        air_drag_coefficient:         7 / ({{.speed}} * 1.6);
+        air_drag_coefficient:         7 / ({{.speed_mph}} * 1.6);
         {{- end}}
 
         {{if .capacity}}
@@ -903,22 +896,34 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
         extra_flags:                  bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, {{if eq .type "cab"}}VEHICLE_FLAG_TRAIN_HAS_CAB,{{end}} VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
         {{- end}}
 
-        {{if .badges}}
-            badges: [
-            {{- range $index, $element := slice .badges -}}
-            {{if $element}}{{if $index}}, {{end}}"{{ $element }}"{{end}}{{end}}];
-        {{end}}
+{{- $implicit_badges := "" }}
+{{- if eq .pax_special "buffet" }}
+    {{- $implicit_badges = concat $implicit_badges ",_ww_special/buffet" }}
+{{- end}}
+{{- if eq .cargo_handling "Motorail" }}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/freight_wagon" }}
+{{- else if eq .default_cargo "PASS"}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/passenger_vehicle" }}
+{{- else if eq .default_cargo "MAIL"}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/mail_vehicle" }}
+{{- else}}
+    {{- $implicit_badges =  concat $implicit_badges ",_ww_type/freight_wagon" }}
+{{- end}}
+{{- if .badges}}
+    badges:                       [
+    {{- range $index, $element := slice (concat .badges $implicit_badges) -}}
+        {{if $element}}{{if $index}}, {{end}}"{{ $element }}"{{end}}{{end}}];
+{{end}}
     }
 
     graphics {
         default:  switch_{{.id}}_graphics;
         purchase:  spriteset_{{.id}}_purchase;
-        additional_text: return {{.additional_text_string}};
-        articulated_part: switch_{{.id}}_articulation;
-        length: {{ if .manual_lengths }}switch_{{.id}}_length;{{else}}procedure_loco_length({{.articulated_lengths}});{{end}}
+        additional_text: switch_{{.id}}_additional_text;
+        articulated_part: procedure_mu_articulation({{.cars}}, {{.id}});
+        length: {{ if .manual_lengths }}switch_{{.id}}_length;{{else}}procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});{{end}}
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
-        {{if .capacity}}purchase_cargo_capacity:  {{if .reuse_sprites}}spriteset_{{.reuse_sprites}}{{else}}spriteset_{{.id}}{{end}};{{end}}
 
         {{ if eq .cargo_handling "Passengers" -}}
             {{ if eq .pax_special "nightstar" }}
@@ -928,7 +933,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
             {{end}}
         {{else if eq .cargo_handling "Motorail" -}}
             cargo_capacity: return {{.capacity}} / 3;
-            cargo_age_period: switch_{{.id}}_motorail_cargo_age;
+            cargo_age_period: procedure_motorail_cargo_age(185, 250);
         {{ else if eq .cargo_handling "Bulk" "SelfDischarge"  }}
             {{ range $index, $element := slice $bulk_cargos }}
                 {{ toupper $element }}: switch_{{$id}}_graphics_{{$element}};{{end}}

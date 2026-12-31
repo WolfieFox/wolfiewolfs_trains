@@ -7,3 +7,76 @@ template template_invisible() {
 spriteset (spriteset_invisible, "files/transparent.png" ) {
     template_invisible()
 }
+
+// Set of full on invisible sprites because why not.
+spriteset (spriteset_shared_empty, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_turn_1, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_turn_2, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_up, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_down, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_sections_front, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_sections_mid, "files/transparent.png" )
+{ template_invisible() }
+
+spriteset (spriteset_shared_empty_sections_rear, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_turn_1, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_turn_2, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_up, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_down, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_front, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_mid, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_rear, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_turn_1, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_turn_2, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_up, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_down, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_mid, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }
+
+alternative_sprites (spriteset_shared_empty_sections_rear, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "files/transparent.png" )
+{ template_invisible() }

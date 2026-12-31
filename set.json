@@ -2,8 +2,8 @@
     "grf": {
         "author_id": "WFY",
         "grf_id": 7,
-        "name": "Wolfie's Unified UK Trainset 0.3.0",
-        "description": "A maximalist UK train set including vehicles from 1800-2020. Features 2cc colours, long vehicle scale, 4x zoom and extra rotation sprites.",
+        "name": "Wolfie's Unified UK Trainset 1.0.0 Alpha 3",
+        "description": "A maximalist UK train set including vehicles from 1800-2020+. Features 2cc colours, long vehicle scale, 4x zoom and extra rotation sprites.",
         "url": "https://github.com/WolfieFox/wolfiewolfs_trains",
         "min_compat_version": 1,
         "filename": "unified.nml",
@@ -110,14 +110,13 @@
         "additional_text_format": "%s",
         "globals": {
             "zoom": "4",
-            "bpp": "8"
+            "bpp": "8",
+            "speed": "mph"
         },
-        "single_zoom_level": true,
         "nestable_templates": [ 
             "nested/cargo_curve_switch_long",
             "nested/curve_switch_long",
             "nested/curve_switch_long_weathered",
-            "nested/curve_switch_long_weathered_inner",
             "nested/cargo_curve_switch_medium",
             "nested/curve_switch_medium",
             "nested/curve_switch_medium_weathered",
@@ -132,9 +131,11 @@
             "nested/headlight_switch_rev",
             "nested/headlight_graphics",
             "nested/headlight_graphics_rev",
+            "nested/taillight_graphics_wagon",
             "nested/running_cost_cb",
             "nested/attach_mu_switch",
-            "nested/visual_effect_power"
+            "nested/visual_effect_power",
+            "nested/additional_text"
         ]
     },
     "static_templates": [
@@ -177,8 +178,8 @@
     ],
     "fixed_strings": {
         "str_mu_cannot_attach": "Multiple units can only be coupled to another multiple unit of the same (or compatible) type.",
-        "str_first_class_cannot_attach": "No more than 50% of a train may be first class carriages.",
-        "str_cannot_lead": "This vehicle cannot lead the train."
+        "str_cannot_lead": "This vehicle cannot lead the train.",
+        "str_not_powered": "This vehicle requires a powered vehicle in the formation."
     },
     "cargo_table": [        
         "ACID",
@@ -212,6 +213,7 @@
         "DYES",
         "ENSP",
         "EOIL",
+        "FEAL",
         "FECR",
         "FERT",
         "FICR",
@@ -262,6 +264,7 @@
         "POTA",
         "POWR",
         "PUMP",
+        "PPWK",
         "QLME",
         "RBAR",
         "RCYC",

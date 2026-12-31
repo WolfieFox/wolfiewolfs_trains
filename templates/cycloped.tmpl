@@ -1,9 +1,15 @@
 {{ $zoom := parseint .globals.zoom }}
 {{$template := concat "template_auto_" .ttd_len -}}
 {{$plen := parseint .ttd_len -}}
-{{$speed := parseint .speed -}}
+{{$speed := parseint .speed_mph -}}
 
-spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
+spriteset(spriteset_{{.id}}_purchase, "1x/{{.id}}_purchase.png")
+{ template_purchase_1x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "2x/{{.id}}_purchase.png")
+{ template_purchase_2x() }
+
+alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.id}}_purchase.png")
 { template_purchase_4x() }
 
 {{if eq .globals.bpp "32"}}{{ altsprites .id $template $zoom }}{{else}}{{ altsprites8 .id $template $zoom }}{{end}}
@@ -93,7 +99,7 @@ spriteset(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "4x/{{.i
 {{$anim = concat $sprite "_anim_4_r" }}
 {{template "curve_switch_medium" $anim }}
 
-switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, procedure_loco_anim())
 {
     0: switch_{{$sprite}}_anim_1_curve;
     1: switch_{{$sprite}}_anim_1_r_curve;
@@ -123,11 +129,12 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_graphics, position_in_articulated_veh 
     return spriteset_invisible;
 }
 
+{{template "additional_text" . }}
 
 item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
     property {
         name:                         {{.name_string}};
-        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}} ALL_CLIMATES {{ if .enable_param }} : NO_CLIMATE {{end}};        
+        climates_available:           {{ if .enable_param }} {{.enable_param}} ? {{end}}ALL_CLIMATES{{ if .enable_param }} : NO_CLIMATE{{end}};
         introduction_date:            date({{.year}}, {{.intro_month}}, 5);
         model_life:                   {{if .service}}{{.lifespan}};{{else}}VEHICLE_NEVER_EXPIRES;{{end}}
         retire_early:                 -4;
@@ -139,7 +146,7 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
 
         tractive_effort_coefficient:  {{.te_coeff}};
         power:                        {{.power}} hp;
-        speed:                        {{.speed}} mph;
+        speed:                        {{.speed_mph}} mph;
         reliability_decay:            20;
 
         cost_factor:                  {{.cost}};
@@ -166,9 +173,9 @@ item(FEAT_TRAINS, {{.id}}, {{.numeric_id}}) {
     graphics {
         default:  switch_{{.id}}_graphics;
         purchase:  spriteset_{{.id}}_purchase;
-        additional_text: return {{.additional_text_string}};
+        additional_text: switch_{{.id}}_additional_text;
         articulated_part: procedure_loco_articulation({{.id}});
-        length: procedure_loco_length({{.articulated_lengths}});
+        length: procedure_vehicle_length({{index (slice .articulated_lengths) 0}}, {{index (slice .articulated_lengths) 1}});
 {{template "running_cost_cb" . }}
         purchase_running_cost_factor: return {{.running_cost}};
         sound_effect: switch_horse_sound_fx;
